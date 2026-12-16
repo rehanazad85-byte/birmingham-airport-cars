@@ -37,37 +37,9 @@ const benefits = [
 
 export function LocationLandingPage({ location }: { location: Location }) {
   const publishedRoutes = getPublishedRoutesForArea(location.slug);
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://birminghamairportcars.co.uk/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Areas We Cover",
-        item: "https://birminghamairportcars.co.uk/areas-we-cover",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: location.name,
-        item: `https://birminghamairportcars.co.uk/areas-we-cover/${location.slug}`,
-      },
-    ],
-  };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
       <nav aria-label="Breadcrumb" className="border-b bg-cream">
         <ol className="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 py-4 text-sm text-black/60 lg:px-8">
           <li><Link className="hover:text-gold-600" href="/">Home</Link></li>
@@ -101,7 +73,7 @@ export function LocationLandingPage({ location }: { location: Location }) {
         <h2 className="mt-2 font-serif text-3xl">Published airport routes from {location.name}</h2>
         <p className="mt-4 max-w-3xl leading-7 text-black/65">Use a commercial route guide for airport access information, route-specific planning and a direct link to the exact-address calculator.</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {publishedRoutes.map((route) => <article className="rounded-2xl border p-6" key={route.slug}><h3 className="font-serif text-2xl">{location.name} to {seoAirports[route.airportSlug].name}</h3>{route.fixedSaloonFare ? <p className="mt-3 font-semibold">Approved Saloon journey fare: £{route.fixedSaloonFare}</p> : <p className="mt-3 text-sm text-black/60">Enter the exact address for a live estimated fare.</p>}<Link className="mt-4 inline-block font-semibold underline" href={`/airport-transfers/${route.slug}`}>View route guide</Link></article>)}
+          {publishedRoutes.map((route) => <article className="rounded-2xl border p-6" key={route.slug}><h3 className="font-serif text-2xl">{location.name} to {seoAirports[route.airportSlug].name}</h3>{route.fixedSaloonFare ? <p className="mt-3 font-semibold">Saloon transfer fare: £{route.fixedSaloonFare} before applicable airport access charges</p> : <p className="mt-3 text-sm text-black/60">Enter the exact address for a live estimated fare.</p>}<Link className="mt-4 inline-block font-semibold underline" href={`/airport-transfers/${route.slug}`}>View route guide</Link></article>)}
         </div>
       </section>
 
@@ -131,6 +103,7 @@ export function LocationLandingPage({ location }: { location: Location }) {
         </div>
       </section>
 
+      {(location.slug === "walsall" || location.slug === "dudley") && <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8"><h2 className="font-serif text-3xl">Airport taxi prices and vehicle options in {location.name}</h2><p className="mt-4 max-w-3xl leading-7 text-black/65">{location.slug === "walsall" ? "Approved underlying saloon fares from Walsall are £47 to Birmingham Airport and £185 to Heathrow, before applicable airport access charges." : "For collections in Dudley, Sedgley, Gornal or Brierley Hill, enter your exact pickup address and destination to calculate the fare, including applicable airport access charges."} Choose a saloon, estate, executive car, MPV or large MPV according to your passenger and luggage totals. Large MPVs accommodate up to eight passengers and eight large suitcases under our current booking rules.</p><p className="mt-4 max-w-3xl leading-7 text-black/65">For early flights or return pickups, provide your flight details and collection address when booking. Return flights can be monitored for changes to arrival time.</p><Link href="/book-now" className="mt-5 inline-block font-semibold underline">Check your exact airport taxi fare</Link></section>}
       <section className="bg-cream">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-2 lg:px-8">
           <article className="rounded-2xl bg-white p-7 shadow-sm">
